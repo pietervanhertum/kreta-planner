@@ -125,7 +125,7 @@
   <p class="sub">Drie dagen kerstsfeer met Otto (5) en Rosie (3): grotten, lichtjes en een kerstparade</p>
   <div class="chips">
     <span class="chip">📅 ma 21 – wo 23 december</span>
-    <span class="chip">🛏️ 2 nachten · The Green Elephant</span>
+    <span class="chip">🛏️ 2 nachten · The Green Elephant ✅ geboekt</span>
     <span class="chip">🚗 Pelt → Valkenburg ± 50 min</span>
   </div>
 </header>
@@ -204,7 +204,7 @@
       <li>Familiekamers en een speurtocht door de stad voor kinderen</li>
       <li>Tuin, spelletjeskamer en restaurant Serendipity</li>
       <li>Ontbijt kost extra</li>
-      <li>Parkeren: vraag na wat de mogelijkheden zijn</li>
+      <li>Parkeren: de parking van het hotel is vol, dus zoek je ter plaatse een plek. De betaalde P+R aan het station van Maastricht ligt vlakbij.</li>
     </ul>
   </section>
 
@@ -224,13 +224,14 @@
     <h2>✅ Te boeken &amp; na te kijken</h2>
     <div class="progress"><div id="bar"></div></div>
     <ul class="check" id="checklist">
-      <li><label><input type="checkbox" data-id="hotel"><span>Familiekamer bij The Green Elephant boeken (21–23 december)</span></label></li>
-      <li><label><input type="checkbox" data-id="hotelpark"><span>Bij het hotel navragen hoe het zit met parkeren</span></label></li>
-      <li><label><input type="checkbox" data-id="grot"><span>Tickets voor de Gemeentegrot met tijdslot (ma 21, ± 10:30)</span></label></li>
-      <li><label><input type="checkbox" data-id="parkbee"><span>Parkeerplaats Palankastraat (Parkbee) reserveren voor wo 23</span></label></li>
+      <li><label><input type="checkbox" data-id="hotel" checked><span>Familiekamer bij The Green Elephant boeken (21–23 december)</span></label></li>
+      <li><label><input type="checkbox" data-id="hotelpark" checked><span>Bij het hotel navragen hoe het zit met parkeren (vol, dus parkeren ter plaatse)</span></label></li>
+      <li><label><input type="checkbox" data-id="grot" checked><span>Tickets voor de Gemeentegrot met tijdslot (ma 21, ± 10:30)</span></label></li>
+      <li><label><input type="checkbox" data-id="parkbee" checked><span>Parkeerplaats Palankastraat (Parkbee) reserveren voor wo 23</span></label></li>
       <li><label><input type="checkbox" data-id="parade"><span>Uur van de kerstparade op 23 december nakijken</span></label></li>
       <li><label><input type="checkbox" data-id="museum"><span>Openingsuren Natuurhistorisch Museum op di 22 nakijken</span></label></li>
       <li><label><input type="checkbox" data-id="mergel"><span>Openingsuren en tickets van MergelRijk nakijken</span></label></li>
+      <li><label><input type="checkbox" data-id="eten"><span>Tafel reserveren voor avondeten op 21 (Maastricht) en 23 (Valkenburg), ± 17:30</span></label></li>
       <li><label><input type="checkbox" data-id="kleren"><span>Warme kleren + muts en wanten (de grotten zijn fris)</span></label></li>
     </ul>
   </section>
@@ -293,7 +294,7 @@
       bar.style.width = Math.round(done / boxes.length * 100) + '%';
     }
     boxes.forEach(function (b) {
-      b.checked = !!saved[b.dataset.id];
+      if (b.dataset.id in saved) b.checked = !!saved[b.dataset.id];
       b.addEventListener('change', function () {
         saved[b.dataset.id] = b.checked;
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
