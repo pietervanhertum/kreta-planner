@@ -108,6 +108,10 @@
   ul.plain { margin: 6px 0 0; padding-left: 18px; }
   ul.plain li { margin: 4px 0; }
   .sources a { color: var(--green); word-break: break-word; }
+  .b { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:middle; white-space:nowrap; }
+  .b-ok { background:#e3f1e8; color:var(--green); }
+  .b-no { background:#fdecea; color:var(--red); }
+  .b-free { background:#eef1f5; color:var(--muted); }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 0 30px; }
   @media (max-width: 480px) {
     h1 { font-size: 25px; }
@@ -133,6 +137,7 @@
 <main>
   <nav class="tabs">
     <a href="#overzicht">Overzicht</a>
+    <a href="#tickets">Tickets</a>
     <a href="#dag1">Ma 21</a>
     <a href="#dag2">Di 22</a>
     <a href="#dag3">Wo 23</a>
@@ -155,18 +160,37 @@
     <div class="tip">💡 <b>Waarom deze data?</b> Magisch Maastricht loopt tot 27 december, en op 23 december is er een kerstparade in Valkenburg. Eind december lukt die combinatie niet meer.</div>
   </section>
 
+  <section class="card" id="tickets">
+    <h2>🎟️ Tickets &amp; reservaties</h2>
+    <p class="lead">Wat is al geregeld, en wat moet nog?</p>
+    <table>
+      <tr><th>Wat</th><th>Wanneer</th><th>Status</th></tr>
+      <tr><td>The Green Elephant (familiekamer)</td><td>ma 21 – wo 23</td><td><span class="b b-ok">✅ geboekt</span></td></tr>
+      <tr><td>Kerstmarkt Gemeentegrot (tijdslot)</td><td>ma 21, ± 10:30</td><td><span class="b b-ok">✅ geboekt</span></td></tr>
+      <tr><td>Pieke Potloed</td><td>ma 21, 17:30</td><td><span class="b b-ok">✅ geboekt</span></td></tr>
+      <tr><td>De Beren</td><td>wo 23, 17:00–18:15</td><td><span class="b b-ok">✅ geboekt</span></td></tr>
+      <tr><td>Parking Valkenier, Valkenburg</td><td>wo 23, 09:00–21:00</td><td><span class="b b-ok">✅ geboekt</span></td></tr>
+      <tr><td>Parking Maastricht (Q-Park De Colonel)</td><td>ma 21 – wo 23</td><td><span class="b b-no">🎫 nog niet gekocht</span><br><small>Vooraf boeken aangeraden</small></td></tr>
+      <tr><td>MergelRijk</td><td>ma 21, 13:30</td><td><span class="b b-no">🎫 nog niet gekocht</span><br><small>Kan ook aan de kassa</small></td></tr>
+      <tr><td>Natuurhistorisch Museum</td><td>di 22, vanaf 11:00</td><td><span class="b b-no">🎫 nog niet gekocht</span><br><small>Aan de kassa</small></td></tr>
+      <tr><td>Kabelbaan + Winter Wonderland</td><td>wo 23, 11:30</td><td><span class="b b-no">🎫 nog niet gekocht</span><br><small>Online of aan de kassa</small></td></tr>
+      <tr><td>Parking Valkenburg</td><td>ma 21, overdag</td><td><span class="b b-free">ter plaatse</span><br><small>Berkelplein, op maandag geen probleem</small></td></tr>
+      <tr><td>Magisch Maastricht, kerstparade</td><td>ma 21, wo 23</td><td><span class="b b-free">gratis</span></td></tr>
+    </table>
+  </section>
+
   <section class="card" id="dag1">
     <div class="day-head"><h2>Maandag 21 december</h2><span class="day-tag t-valk">Valkenburg → Maastricht</span></div>
     <p class="lead">Onder de grond en de eerste lichtjes</p>
     <ol class="timeline">
       <li><span class="time">9:30</span><div><div class="what">Vertrek uit Pelt</div><div class="why">± 50 min naar Valkenburg. Parkeren: zie Berkelplein of Henssingel.</div></div></li>
-      <li><span class="time">10:30</span><div><div class="what">Kerstmarkt in de Gemeentegrot</div><div class="why">Cauberg 4. Op weekdagen open 11:00–19:00. Boek online een tijdslot. Op maandag is het rustiger. Reken op 1 à 1,5 uur. Neem een jas mee, want het is fris in de grot.</div></div></li>
+      <li><span class="time">10:30</span><div><div class="what">Kerstmarkt in de Gemeentegrot <span class="b b-ok">✅ geboekt</span></div><div class="why">Cauberg 4. Op weekdagen open 11:00–19:00. Boek online een tijdslot. Op maandag is het rustiger. Reken op 1 à 1,5 uur. Neem een jas mee, want het is fris in de grot.</div></div></li>
       <li><span class="time">12:00</span><div><div class="what">Lunch in Valkenburg</div><div class="why">Kort en makkelijk, want de middag is druk genoeg.</div></div></li>
-      <li><span class="time">13:30</span><div><div class="what">MergelRijk</div><div class="why">Mergeldorpjes in kerstsfeer met miniatuurkerstboompjes en een kleine kerstman, plus de dino's. Een topper voor deze leeftijd.</div></div></li>
-      <li><span class="time">15:30</span><div><div class="what">Rijden naar Maastricht, inchecken</div><div class="why">± 20 min. Inchecken bij The Green Elephant kan vanaf 15:00. Even rusten.</div></div></li>
+      <li><span class="time">13:30</span><div><div class="what">MergelRijk <span class="b b-no">🎫 nog niet gekocht</span></div><div class="why">Mergeldorpjes in kerstsfeer met miniatuurkerstboompjes en een kleine kerstman, plus de dino's. Een topper voor deze leeftijd.</div></div></li>
+      <li><span class="time">15:30</span><div><div class="what">Rijden naar Maastricht, inchecken <span class="b b-ok">✅ geboekt</span></div><div class="why">± 20 min. Inchecken bij The Green Elephant kan vanaf 15:00. Even rusten.</div></div></li>
       <li><span class="time">16:45</span><div><div class="what">Wandelen naar het centrum</div><div class="why">Met Rosie ± 20–25 min. Rond 17:00 is het al donker, dus onderweg zie je al lichtjes.</div></div></li>
-      <li><span class="time">17:30</span><div><div class="what">🍽️ Avondeten bij Pieke Potloed ✅ gereserveerd</div><div class="why">Sporenstraat 5, vlak bij het Vrijthof. Gerechten uit Maastricht en Limburg, en een kindermenu dat verder gaat dan frietjes.</div></div></li>
-      <li><span class="time">18:45</span><div><div class="what">✨ Magisch Maastricht op het Vrijthof</div><div class="why">Gratis toegang. In het donker zijn de lichtjes het mooist, en het ligt op de weg terug. Rond 19:45 terug in het hotel.</div></div></li>
+      <li><span class="time">17:30</span><div><div class="what">🍽️ Avondeten bij Pieke Potloed <span class="b b-ok">✅ geboekt</span></div><div class="why">Sporenstraat 5, vlak bij het Vrijthof. Gerechten uit Maastricht en Limburg, en een kindermenu dat verder gaat dan frietjes.</div></div></li>
+      <li><span class="time">18:45</span><div><div class="what">✨ Magisch Maastricht op het Vrijthof <span class="b b-free">gratis</span></div><div class="why">Gratis toegang. In het donker zijn de lichtjes het mooist, en het ligt op de weg terug. Rond 19:45 terug in het hotel.</div></div></li>
     </ol>
   </section>
 
@@ -174,7 +198,7 @@
     <div class="day-head"><h2>Dinsdag 22 december</h2><span class="day-tag t-maas">Maastricht</span></div>
     <p class="lead">Een dag in de stad, zonder de auto</p>
     <ol class="timeline">
-      <li><span class="time">Ochtend</span><div><div class="what">Natuurhistorisch Museum Maastricht (vanaf 11:00)</div><div class="why">De Bosquetplein 7. Open van dinsdag tot vrijdag 11:00–17:00 (op maandag dicht). Interactief over fossielen, dieren en de natuur in Limburg. De dino's en de mosasaurus zijn het grote succes. Begin de ochtend rustig met ontbijt, bijvoorbeeld pancakes bij Puur van Wijck (Wycker Brugstraat 28).</div></div></li>
+      <li><span class="time">Ochtend</span><div><div class="what">Natuurhistorisch Museum Maastricht (vanaf 11:00) <span class="b b-no">🎫 nog niet gekocht</span></div><div class="why">De Bosquetplein 7. Open van dinsdag tot vrijdag 11:00–17:00 (op maandag dicht). Interactief over fossielen, dieren en de natuur in Limburg. De dino's en de mosasaurus zijn het grote succes. Begin de ochtend rustig met ontbijt, bijvoorbeeld pancakes bij Puur van Wijck (Wycker Brugstraat 28).</div></div></li>
       <li><span class="time">Middag</span><div><div class="what">Lunch (Corner Bakery) + speurtocht van het hotel</div><div class="why">De kinderen ontdekken zo zelf de stad. Wil je even naar buiten, dan heeft het Stadspark een speeltuin.</div></div></li>
       <li><span class="time">Namiddag</span><div><div class="what">Schaatsen op het Vrijthof of de reuzenrad</div><div class="why">Daarna warme chocomelk.</div></div></li>
       <li><span class="time">Avond</span><div><div class="what">Vroeg eten, bijvoorbeeld bij Café Zuid of in het hotel</div><div class="why">Daarna nog even naar de spelletjeskamer, dan naar bed. Morgen wordt een lange dag.</div></div></li>
@@ -186,12 +210,12 @@
     <p class="lead">Kabelbaan, kerststal en de kerstparade</p>
     <ol class="timeline">
       <li><span class="time">11:00</span><div><div class="what">Uitchecken, rijden naar Valkenburg</div><div class="why">± 20 min. Parkeren op Parking Valkenier (geboekt, 09:00–21:00).</div></div></li>
-      <li><span class="time">11:30</span><div><div class="what">Kabelbaan + Winter Wonderland</div><div class="why">Attractiepark Kabelbaan, Neerhem 44. Er is een kerststal onder de grond en een curlingbaan. Op de rodelbaan moeten kinderen tot 9 jaar met een ouder mee. Laat de buggy in de auto, want je komt er moeilijk mee door.</div></div></li>
+      <li><span class="time">11:30</span><div><div class="what">Kabelbaan + Winter Wonderland <span class="b b-no">🎫 nog niet gekocht</span></div><div class="why">Attractiepark Kabelbaan, Neerhem 44. Er is een kerststal onder de grond en een curlingbaan. Op de rodelbaan moeten kinderen tot 9 jaar met een ouder mee. Laat de buggy in de auto, want je komt er moeilijk mee door.</div></div></li>
       <li><span class="time">13:00</span><div><div class="what">Lunch</div></div></li>
       <li><span class="time">14:30</span><div><div class="what">Rustig aan</div><div class="why">Koffie en een wafel, de lichtjes in het centrum, of een paar uur het Sprookjesbos.</div></div></li>
-      <li><span class="time">17:00</span><div><div class="what">🍽️ Avondeten bij De Beren ✅ gereserveerd (tot 18:15)</div><div class="why">Grotestraat Centrum 32, onder Hotel Courage, aan het begin van de paraderoute. Bestel meteen, want de tafel is tot 18:15.</div></div></li>
+      <li><span class="time">17:00</span><div><div class="what">🍽️ Avondeten bij De Beren (tot 18:15) <span class="b b-ok">✅ geboekt</span></div><div class="why">Grotestraat Centrum 32, onder Hotel Courage, aan het begin van de paraderoute. Bestel meteen, want de tafel is tot 18:15.</div></div></li>
       <li><span class="time">18:30</span><div><div class="what">Een plek zoeken voor de parade</div><div class="why">De Grotestraat en de Berkelstraat gaan voor de parade dicht, dus sta er op tijd. Het Walramplein blijft te voet bereikbaar.</div></div></li>
-      <li><span class="time">19:00</span><div><div class="what">🎉 Landal Christmas Parade</div><div class="why">± 25 min praalwagens en lichtjes. Daarna naar huis (± 50 min), rond 20:30 thuis. De kinderen slapen in de auto.</div></div></li>
+      <li><span class="time">19:00</span><div><div class="what">🎉 Landal Christmas Parade <span class="b b-free">gratis</span></div><div class="why">± 25 min praalwagens en lichtjes. Daarna naar huis (± 50 min), rond 20:30 thuis. De kinderen slapen in de auto.</div></div></li>
     </ol>
     <div class="warn">⚠️ <b>Plan B:</b> dag 3 is lang voor een kind van 3. Is Rosie rond 17u op, laat de parade dan schieten en rij vroeger naar huis.</div>
   </section>
