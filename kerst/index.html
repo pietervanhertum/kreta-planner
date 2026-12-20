@@ -116,6 +116,7 @@
   .mgroup { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; color:var(--ink); }
   .mgroup ul { margin:4px 0 0; padding-left:18px; }
   .mgroup li { margin:3px 0; }
+  ul.check li.pgroup { border-top:0; padding-top:14px; color:var(--red); }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 0 30px; }
   @media (max-width: 480px) {
     h1 { font-size: 25px; }
@@ -149,6 +150,7 @@
     <a href="#eten">Eten</a>
     <a href="#parkeren">Parkeren</a>
     <a href="#todo">To-do</a>
+    <a href="#paklijst">Paklijst</a>
     <a href="#bronnen">Bronnen</a>
   </nav>
 
@@ -326,6 +328,46 @@
     </ul>
   </section>
 
+  <section class="card" id="paklijst">
+    <h2>🧳 Paklijst</h2>
+    <p class="lead">Voor 2 nachten. Verwacht weer: 7–9 °C, vooral bewolkt, weinig kans op regen. Woensdag wat meer wind.</p>
+    <div class="progress"><div id="bar2"></div></div>
+    <ul class="check" id="paklist">
+      <li class="pgroup"><b>👕 Kleding (per persoon)</b></li>
+      <li><label><input type="checkbox" data-id="pk-jas"><span>Warme, waterafstotende jas (7–9 °C, bewolkt, kans op een bui)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-muts"><span>Muts, sjaal en wanten, ook voor in de grotten (fris)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-handsch"><span>Handschoenen voor de schaatsbaan (vaak verplicht op de ijsbaan)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-trui"><span>Warme trui of fleece, in laagjes</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-onder"><span>Ondergoed en sokken voor 3 dagen, plus extra sokken</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-pyjama"><span>Pyjama's</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-schoenen"><span>Stevige, waterdichte schoenen (grotten en natte straten)</span></label></li>
+      <li class="pgroup"><b>🧒 Voor Otto en Rosie</b></li>
+      <li><label><input type="checkbox" data-id="pk-reserve"><span>Reservekleren in de dagrugzak (schaatsen, morsen, regen)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-knuffel"><span>Knuffels en slaapspulletjes</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-boekje"><span>Boekje voor het slapengaan</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-zaklamp"><span>Zaklampje voor de grotten (extra avontuur)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-buggy"><span>Buggy + regenhoes (voor Maastricht, niet voor de kabelbaan)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-snacks"><span>Tussendoortjes en drinkbussen</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-doekjes"><span>Natte doekjes</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-auto"><span>Iets voor in de auto: muziek, luisterboek of tablet met koptelefoon</span></label></li>
+      <li class="pgroup"><b>🧴 Toilettas &amp; apotheek</b></li>
+      <li><label><input type="checkbox" data-id="pk-tanden"><span>Tandenborstels en tandpasta</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-douche"><span>Shampoo en douchegel (check wat het hotel voorziet)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-apotheek"><span>Kinderpijnstiller, thermometer en pleisters</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-lippen"><span>Lippenbalsem en handcrème (koude, droge lucht)</span></label></li>
+      <li class="pgroup"><b>📄 Papieren, geld &amp; tech</b></li>
+      <li><label><input type="checkbox" data-id="pk-id"><span>Identiteitskaarten, ook de Kids-ID's van Otto en Rosie</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-boekingen"><span>Bevestigingen op de gsm: The Green Elephant, Gemeentegrot (11:00), Pieke Potloed, De Beren, Parking Valkenier (QR-code), Mobypark (Jonkheer Ruysstraat 40)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-bank"><span>Bankkaart en wat cash (kraampjes, parking)</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-laders"><span>Gsm-laders en powerbank</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-laadpas"><span>Laadpas en laadkabel voor de auto</span></label></li>
+      <li class="pgroup"><b>🚗 Ook handig</b></li>
+      <li><label><input type="checkbox" data-id="pk-zak"><span>Plastic zak voor natte kleren</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-rugzak"><span>Kleine dagrugzak</span></label></li>
+      <li><label><input type="checkbox" data-id="pk-paraplu"><span>Opvouwbare paraplu</span></label></li>
+    </ul>
+  </section>
+
   <section class="card" id="kosten">
     <h2>💶 Bekende prijzen</h2>
     <table>
@@ -371,13 +413,12 @@
     }
   })();
 
-  // Checklist met (optioneel) bewaren in de browser
-  (function () {
-    var KEY = 'kerst2026-checklist';
+  // Afvinklijsten met (optioneel) bewaren in de browser
+  function setupList(listId, barId, key) {
     var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
-    var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
-    var bar = document.getElementById('bar');
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('#' + listId + ' input[type=checkbox]');
+    var bar = document.getElementById(barId);
     function update() {
       var done = 0;
       boxes.forEach(function (b) { if (b.checked) done++; });
@@ -387,12 +428,14 @@
       if (b.dataset.id in saved) b.checked = !!saved[b.dataset.id];
       b.addEventListener('change', function () {
         saved[b.dataset.id] = b.checked;
-        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
         update();
       });
     });
     update();
-  })();
+  }
+  setupList('checklist', 'bar', 'kerst2026-checklist');
+  setupList('paklist', 'bar2', 'kerst2026-paklijst');
 </script>
 </body>
 </html>
